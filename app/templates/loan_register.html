@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% set title = "Registro de prestamo | GeoFleet" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Registro de prestamo</h1>
+    <p>Captura la salida del vehiculo. Este es el punto de inicio para la secretaria.</p>
+  </div>
+</section>
+
+{% if upload_link %}
+<section class="notice success">
+  <strong>Link para fotos creado.</strong>
+  <div class="copy-row">
+    <input readonly value="{{ upload_link }}" id="uploadLink">
+    <button class="button ghost" type="button" data-copy="#uploadLink">Copiar</button>
+  </div>
+  <p class="small">Comparte este enlace con la persona que tomara las fotos del vehiculo.</p>
+</section>
+{% endif %}
+
+{% if error %}
+<section class="notice danger">
+  <strong>No se pudo guardar el préstamo.</strong>
+  <p>{{ error }}</p>
+</section>
+{% endif %}
+
+<section class="register-layout">
+  <article class="form-panel primary-form">
+    <h2>Nuevo prestamo</h2>
+    {% if not vehicles %}
+    <div class="notice danger">No hay vehiculos disponibles. Revisa el inventario o cierra un prestamo activo.</div>
+    {% endif %}
+    {% if not borrowers %}
+    <div class="notice danger">No hay prestatarios activos. Registra primero a la persona solicitante.</div>
+    {% endif %}
+    <form method="post" action="/prestamos" class="friendly-form" data-date-range-form>
+      <label>Vehiculo disponible
+        <select name="id_vehiculo" required>
+          <option value="">Selecciona el vehiculo...</option>
+          {% for vehicle in vehicles %}
+          <option value="{{ vehicle.id_vehiculo }}">{{ vehicle.placa }} - {{ vehicle.marca }} {{ vehicle.modelo }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Persona que solicita
+        <select name="id_prestatario" required>
+          <option value="">Selecciona a la persona...</option>
+          {% for borrower in borrowers %}
+          <option value="{{ borrower.id_prestatario }}">{{ borrower.nombre_completo }} - No. {{ borrower.num_empleado }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="two-fields">
+        <label>Fecha de salida
+          <input name="fecha_salida" type="date" value="{{ today }}" required data-start-date>
+        </label>
+        <label>Fecha esperada de regreso
+          <input name="fecha_regreso_esperada" type="date" min="{{ today }}" required data-end-date>
+        </label>
+      </div>
+      <p class="field-error" data-date-error hidden>La fecha de regreso no puede ser anterior a la fecha de salida.</p>
+      <label>Destino
+        <input name="destino" placeholder="Ej. Practica de campo, salida administrativa">
+      </label>
+      <label>Motivo del prestamo
+        <input name="proposito" placeholder="Ej. Traslado de equipo, supervision, practica">
+      </label>
+      <button class="button primary big-action" type="submit">Guardar prestamo</button>
+    </form>
+  </article>
+
+  <aside class="helper-panel">
+    <h2>Acciones rapidas</h2>
+    <a class="helper-link" href="/prestatarios">Registrar prestatario</a>
+    <a class="helper-link" href="/vehiculos">Registrar vehiculo</a>
+    <a class="helper-link" href="/inspecciones">Ver fotos e inspecciones</a>
+    <p class="small muted">Despues de guardar el prestamo, puedes crear el enlace para fotos desde la tabla inferior.</p>
+  </aside>
+</section>
+
+<section class="panel">
+  <header class="panel-head"><h2>Prestamos recientes</h2><a href="/prestamos">Ver bitacora completa</a></header>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Vehiculo</th>
+          <th>Solicitante</th>
+          <th>Regreso esperado</th>
+          <th>Estado</th>
+          <th>Fotos</th>
+          <th>Entrega</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for loan in loans %}
+        <tr class="clickable-row" data-href="/prestamos/{{ loan.id_prestamo }}">
+          <td><strong>{{ loan.vehiculo.placa }}</strong><br><span class="muted">{{ loan.vehiculo.marca }} {{ loan.vehiculo.modelo }}</span></td>
+          <td>{{ loan.prestatario.nombre_completo }}</td>
+          <td>{{ loan.fecha_regreso_esperada }}</td>
+          <td><span class="status {{ loan.estado }}">{{ loan.estado }}</span></td>
+          <td>
+            <form method="post" action="/prestamos/{{ loan.id_prestamo }}/sesiones-carga" class="inline-form">
+              <select name="tipo_evidencia">
+                <option value="salida">Salida</option>
+                <option value="entrega">Entrega</option>
+              </select>
+              <button class="button ghost" type="submit">Crear link</button>
+            </form>
+          </td>
+          <td>
+            {% if loan.estado == "activo" %}
+            <form method="post" action="/prestamos/{{ loan.id_prestamo }}/cerrar" class="inline-form">
+              <input name="kilometraje" type="number" min="0" placeholder="Km final">
+              <button class="button ghost" type="submit">Cerrar</button>
+            </form>
+            {% else %}
+            <span class="muted">Cerrado</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="empty">No hay prestamos registrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% set title = "Dashboard | GeoFleet" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Vista rapida para la persona encargada de prestamos y mantenimiento.</p>
+  </div>
+  <a class="button primary" href="/prestamos">Nuevo prestamo</a>
+</section>
+
+<section class="metric-grid">
+  <article class="metric-card">
+    <span>Vehiculos disponibles</span>
+    <strong>{{ counts.vehiculos_disponibles }}</strong>
+  </article>
+  <article class="metric-card">
+    <span>Prestamos activos</span>
+    <strong>{{ counts.prestamos_activos }}</strong>
+  </article>
+  <article class="metric-card">
+    <span>Mantenimientos pendientes</span>
+    <strong>{{ counts.mantenimientos_pendientes }}</strong>
+  </article>
+  <article class="metric-card danger-soft">
+    <span>Danos criticos</span>
+    <strong>{{ counts.danos_criticos }}</strong>
+  </article>
+</section>
+
+<section class="two-column">
+  <article class="panel">
+    <header class="panel-head">
+      <h2>Alertas</h2>
+    </header>
+    {% if alerts %}
+    <div class="alert-list">
+      {% for alert in alerts %}
+      <a class="alert {{ alert.severity }}" href="{{ alert.target_url }}">
+        <strong>{{ alert.title }}</strong>
+        <span>{{ alert.detail }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Sin alertas por ahora.</p>
+    {% endif %}
+  </article>
+
+  <article class="panel">
+    <header class="panel-head">
+      <h2>Prestamos recientes</h2>
+      <a href="/prestamos">Ver todos</a>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Vehiculo</th>
+            <th>Prestatario</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for loan in recent_loans %}
+          <tr>
+            <td>{{ loan.vehiculo.placa }}</td>
+            <td>{{ loan.prestatario.nombre_completo }}</td>
+            <td><span class="status {{ loan.estado }}">{{ loan.estado }}</span></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3" class="empty">No hay prestamos registrados.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}
+

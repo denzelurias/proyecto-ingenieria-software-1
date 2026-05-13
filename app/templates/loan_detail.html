@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% set title = "Detalle de prestamo | GeoFleet" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Prestamo #{{ loan.id_prestamo }}</h1>
+    <p>{{ loan.vehiculo.placa }} - {{ loan.prestatario.nombre_completo }}</p>
+  </div>
+  <a class="button ghost" href="/prestamos">Volver a prestamos</a>
+</section>
+
+{% if upload_link %}
+<section class="notice success">
+  <strong>Link para fotos creado.</strong>
+  <div class="copy-row">
+    <input readonly value="{{ upload_link }}" id="uploadLink">
+    <button class="button ghost" type="button" data-copy="#uploadLink">Copiar</button>
+  </div>
+</section>
+{% endif %}
+
+<section class="detail-grid">
+  <article class="panel detail-panel">
+    <header class="panel-head"><h2>Datos del prestamo</h2></header>
+    <dl class="detail-list">
+      <dt>Vehiculo</dt>
+      <dd>{{ loan.vehiculo.placa }} - {{ loan.vehiculo.marca }} {{ loan.vehiculo.modelo }}</dd>
+      <dt>Prestatario</dt>
+      <dd>{{ loan.prestatario.nombre_completo }}</dd>
+      <dt>Salida</dt>
+      <dd>{{ loan.fecha_salida }}</dd>
+      <dt>Regreso esperado</dt>
+      <dd>{{ loan.fecha_regreso_esperada }}</dd>
+      <dt>Devolucion real</dt>
+      <dd>{{ loan.fecha_devolucion_real or "Pendiente" }}</dd>
+      <dt>Destino</dt>
+      <dd>{{ loan.destino or "Sin destino capturado" }}</dd>
+      <dt>Motivo</dt>
+      <dd>{{ loan.proposito or "Sin motivo capturado" }}</dd>
+      <dt>Estado</dt>
+      <dd><span class="status {{ loan.estado }}">{{ loan.estado }}</span></dd>
+    </dl>
+  </article>
+
+  <aside class="helper-panel">
+    <h2>Acciones</h2>
+    <form method="post" action="/prestamos/{{ loan.id_prestamo }}/sesiones-carga" class="stack">
+      <label>Tipo de fotos
+        <select name="tipo_evidencia">
+          <option value="salida">Salida</option>
+          <option value="entrega">Entrega</option>
+        </select>
+      </label>
+      <button class="button ghost" type="submit">Crear link para fotos</button>
+    </form>
+    {% if loan.estado == "activo" %}
+    <form method="post" action="/prestamos/{{ loan.id_prestamo }}/cerrar" class="stack spaced">
+      <label>Kilometraje final
+        <input name="kilometraje" type="number" min="0" placeholder="Km final">
+      </label>
+      <button class="button primary" type="submit">Cerrar prestamo</button>
+    </form>
+    {% endif %}
+  </aside>
+</section>
+
+<section class="panel">
+  <header class="panel-head"><h2>Fotos e inspecciones de este prestamo</h2></header>
+  <div class="inspection-grid">
+    {% for inspection in loan.inspecciones|sort(attribute="fecha_inspeccion", reverse=true) %}
+    <article class="inspection-card">
+      <header>
+        <strong>{{ inspection.tipo_inspeccion|capitalize }}</strong>
+        <span>{{ inspection.fecha_inspeccion.strftime("%Y-%m-%d %H:%M") }}</span>
+      </header>
+      <p>{{ inspection.observacion_dano or "Sin observaciones de dano." }}</p>
+      <div class="meta-line">
+        <span>Combustible: {{ inspection.nivel_combustible if inspection.nivel_combustible is not none else "N/D" }}%</span>
+        <span>Llantas: {{ inspection.estado_llantas }}</span>
+        {% if inspection.dano_critico %}<span class="status alta">Critico</span>{% endif %}
+      </div>
+      {% if inspection.id_inspeccion in unresolved_critical_ids %}
+      <a class="button ghost compact-action" href="/mantenimiento?inspeccion_id={{ inspection.id_inspeccion }}">Crear mantenimiento para resolver alerta</a>
+      {% endif %}
+      <div class="photo-row">
+        {% for photo in inspection.fotos %}
+        <a href="/media/inspecciones/{{ photo.nombre_guardado }}" target="_blank">
+          <img src="/media/inspecciones/{{ photo.nombre_guardado }}" alt="Evidencia {{ loan.vehiculo.placa }}">
+        </a>
+        {% else %}
+        <span class="muted">Sin fotos.</span>
+        {% endfor %}
+      </div>
+    </article>
+    {% else %}
+    <p class="empty">Este prestamo aun no tiene inspecciones ni fotos.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

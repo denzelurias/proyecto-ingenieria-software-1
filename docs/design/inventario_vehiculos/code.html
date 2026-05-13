@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vehicle Inventory - UniDrive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#920028",
+                        "surface-tint": "#00629d",
+                        "on-primary-fixed-variant": "#004a77",
+                        "on-secondary-fixed-variant": "#264872",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed": "#cfe5ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface-variant": "#3f4852",
+                        "on-primary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed": "#d4e3ff",
+                        "tertiary": "#be0037",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#00629d",
+                        "secondary": "#40608b",
+                        "tertiary-fixed": "#ffdada",
+                        "primary-fixed-dim": "#98cbff",
+                        "secondary-container": "#abcbfd",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#bec7d4",
+                        "primary-container": "#00a3ff",
+                        "outline": "#6f7883",
+                        "surface-dim": "#cbdbf5",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001c3a",
+                        "on-primary-container": "#00375a",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed-dim": "#a8c8fa",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed": "#40000c",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#355581",
+                        "on-surface": "#0b1c30",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-primary": "#98cbff",
+                        "on-primary-fixed": "#001d33",
+                        "tertiary-container": "#ff6c7b",
+                        "on-tertiary-container": "#6e001c",
+                        "surface-variant": "#d3e4fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "container_padding": "2rem",
+                        "stack_lg": "1.5rem",
+                        "stack_sm": "0.5rem",
+                        "stack_md": "1rem",
+                        "sidebar_width": "260px",
+                        "header_height": "72px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-xl": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-outline-variant shadow-sm flex flex-col py-stack_lg px-stack_md hidden md:flex z-20">
+<div class="flex items-center gap-3 px-4 mb-8">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg font-bold text-primary">UniDrive</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Fleet Management</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT bg-surface-container-high text-primary font-bold active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<span class="font-label-md text-label-md">Vehicles</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="local_gas_station">local_gas_station</span>
+<span class="font-label-md text-label-md">Fuel Logs</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-[72px] left-0 md:left-[260px] bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-gutter z-10">
+<div class="font-headline-lg text-headline-lg font-bold text-primary flex items-center gap-2">
+            Vehicle Management
+        </div>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-DEFAULT border border-outline-variant text-body-md focus-within:ring-2 focus-within:ring-primary-container outline-none placeholder-outline" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="User Profile" data-alt="A professional headshot of a male user in a modern corporate setting. Clean lighting, subtle background, indicating an administrative or managerial role." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiux6iR2cf1lxKFFNWJnqyRDkN573Zb2Zzn5mMbjWEjTthg_4PQOchDNB7qiO_bwDaN1HO3tylfUvBtWxaIw3lFueCQcUM0iXwvvyAyBpkhXlfrgzI_zlVGG5FEAS4jAeuO8Lmy3HE3irCekk2KoXTL-XB3FAExaaPXf2DkpTR6pi1rVp5XZYS_9B6Lt-uPkAt4zbXeYatV2JVGHebmjON9rBN4qWv5wobwVIq-N6RPtVGd819_iQEZHX95a966BQrWHWRsu26gr4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-[96px] pb-12 px-4 md:px-container_padding md:ml-[260px] min-h-screen flex flex-col gap-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-background">Vehicle Inventory</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage and track all departmental fleet vehicles.</p>
+</div>
+<button class="bg-primary-container text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add New Vehicle
+            </button>
+</div>
+<!-- Filters & Search Bar (Mobile) -->
+<div class="flex flex-col sm:flex-row gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+<div class="relative sm:hidden w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-DEFAULT border border-outline-variant text-body-md focus:ring-2 focus:ring-primary-container outline-none" placeholder="Search vehicles..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-2 w-full">
+<select class="bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 text-body-md text-on-surface flex-grow sm:flex-grow-0 outline-none focus:ring-2 focus:ring-primary-container">
+<option value="">All Statuses</option>
+<option value="available">Available</option>
+<option value="in_use">In Use</option>
+<option value="maintenance">Maintenance</option>
+</select>
+<select class="bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 text-body-md text-on-surface flex-grow sm:flex-grow-0 outline-none focus:ring-2 focus:ring-primary-container">
+<option value="">All Departments</option>
+<option value="science">Science Dept</option>
+<option value="athletics">Athletics</option>
+<option value="admin">Administration</option>
+</select>
+<button class="px-4 py-2 border border-outline-variant rounded-DEFAULT text-on-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md flex items-center gap-2 sm:ml-auto">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    More Filters
+                </button>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex-grow">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-outline-variant text-on-surface-variant">
+<th class="px-6 py-4 font-label-md text-label-md whitespace-nowrap">ID</th>
+<th class="px-6 py-4 font-label-md text-label-md whitespace-nowrap">Model</th>
+<th class="px-6 py-4 font-label-md text-label-md whitespace-nowrap">License Plate</th>
+<th class="px-6 py-4 font-label-md text-label-md whitespace-nowrap">Responsible Dept.</th>
+<th class="px-6 py-4 font-label-md text-label-md whitespace-nowrap">Status</th>
+<th class="px-6 py-4 font-label-md text-label-md whitespace-nowrap text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-background divide-y divide-outline-variant/50">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="px-6 py-4 whitespace-nowrap font-medium">#V-1042</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface flex items-center justify-center border border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="directions_car">directions_car</span>
+</div>
+<div>
+<div class="font-medium">Ford Transit Van</div>
+<div class="text-body-sm text-on-surface-variant">2021 • White</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">ABC-1234</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="bg-surface-variant px-2.5 py-1 rounded-full text-body-sm text-on-surface-variant">Athletics</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-body-sm bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                    Available
+                                </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-bright">
+<td class="px-6 py-4 whitespace-nowrap font-medium">#V-1045</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface flex items-center justify-center border border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="electric_car">electric_car</span>
+</div>
+<div>
+<div class="font-medium">Toyota Prius Prime</div>
+<div class="text-body-sm text-on-surface-variant">2023 • Silver</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">XYZ-9876</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="bg-surface-variant px-2.5 py-1 rounded-full text-body-sm text-on-surface-variant">Administration</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-body-sm bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                    In Use
+                                </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="px-6 py-4 whitespace-nowrap font-medium">#V-1050</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface flex items-center justify-center border border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<div class="font-medium">Chevy Silverado 1500</div>
+<div class="text-body-sm text-on-surface-variant">2019 • Black</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">DEF-5555</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="bg-surface-variant px-2.5 py-1 rounded-full text-body-sm text-on-surface-variant">Facilities</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-body-sm bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-[12px]" data-icon="build">build</span>
+                                    Maintenance
+                                </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-bright">
+<td class="px-6 py-4 whitespace-nowrap font-medium">#V-1051</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface flex items-center justify-center border border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="directions_car">directions_car</span>
+</div>
+<div>
+<div class="font-medium">Honda CR-V</div>
+<div class="text-body-sm text-on-surface-variant">2022 • Blue</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">LMN-4321</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="bg-surface-variant px-2.5 py-1 rounded-full text-body-sm text-on-surface-variant">Science Dept</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-body-sm bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                    Available
+                                </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-surface border-t border-outline-variant px-6 py-4 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 1 to 4 of 45 vehicles</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-DEFAULT border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center font-label-sm text-label-sm">1</button>
+<button class="w-8 h-8 rounded-DEFAULT border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm">2</button>
+<button class="w-8 h-8 rounded-DEFAULT border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant">...</span>
+<button class="w-8 h-8 rounded-DEFAULT border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

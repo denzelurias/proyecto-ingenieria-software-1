@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set title = "Inspecciones | GeoFleet" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Inspecciones</h1>
+    <p>Evidencia de salida y entrega para comparar el estado de cada unidad.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <header class="panel-head"><h2>Historial de evidencias</h2></header>
+  <div class="inspection-grid">
+    {% for inspection in inspections %}
+    <article class="inspection-card">
+      <header>
+        <strong>{{ inspection.prestamo.vehiculo.placa }} - {{ inspection.tipo_inspeccion }}</strong>
+        <span>{{ inspection.fecha_inspeccion.strftime("%Y-%m-%d %H:%M") }}</span>
+      </header>
+      <p>{{ inspection.observacion_dano or "Sin observaciones de dano." }}</p>
+      <div class="meta-line">
+        <span>Combustible: {{ inspection.nivel_combustible if inspection.nivel_combustible is not none else "N/D" }}%</span>
+        <span>Llantas: {{ inspection.estado_llantas }}</span>
+        {% if inspection.dano_critico %}<span class="status alta">Critico</span>{% endif %}
+      </div>
+      <div class="photo-row">
+        {% for photo in inspection.fotos %}
+        <a href="/media/inspecciones/{{ photo.nombre_guardado }}" target="_blank">
+          <img src="/media/inspecciones/{{ photo.nombre_guardado }}" alt="Evidencia {{ inspection.prestamo.vehiculo.placa }}">
+        </a>
+        {% else %}
+        <span class="muted">Sin fotos.</span>
+        {% endfor %}
+      </div>
+    </article>
+    {% else %}
+    <p class="empty">No hay inspecciones registradas.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+

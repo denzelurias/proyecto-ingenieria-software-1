@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+data/geofleet.sqlite3
+data/geofleet.sqlite3-*
+data/legacy/*.db
+data/uploads/inspecciones/*
+!data/uploads/inspecciones/.gitkeep
+data/backups/*
+!data/backups/.gitkeep
+data/logs/*
+!data/logs/.gitkeep
+docs/source/*
+!docs/source/.gitkeep

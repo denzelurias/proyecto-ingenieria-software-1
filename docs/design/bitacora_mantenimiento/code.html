@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maintenance - UniDrive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#920028",
+                        "surface-tint": "#00629d",
+                        "on-primary-fixed-variant": "#004a77",
+                        "on-secondary-fixed-variant": "#264872",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed": "#cfe5ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface-variant": "#3f4852",
+                        "on-primary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed": "#d4e3ff",
+                        "tertiary": "#be0037",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#00629d",
+                        "secondary": "#40608b",
+                        "tertiary-fixed": "#ffdada",
+                        "primary-fixed-dim": "#98cbff",
+                        "secondary-container": "#abcbfd",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#bec7d4",
+                        "primary-container": "#00a3ff",
+                        "outline": "#6f7883",
+                        "surface-dim": "#cbdbf5",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001c3a",
+                        "on-primary-container": "#00375a",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed-dim": "#a8c8fa",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed": "#40000c",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#355581",
+                        "on-surface": "#0b1c30",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-primary": "#98cbff",
+                        "on-primary-fixed": "#001d33",
+                        "tertiary-container": "#ff6c7b",
+                        "on-tertiary-container": "#6e001c",
+                        "surface-variant": "#d3e4fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "container_padding": "2rem",
+                        "stack_lg": "1.5rem",
+                        "stack_sm": "0.5rem",
+                        "stack_md": "1rem",
+                        "sidebar_width": "260px",
+                        "header_height": "72px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-xl": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-outline-variant shadow-sm flex flex-col py-stack_lg px-stack_md z-20">
+<div class="mb-8 flex items-center gap-3 px-3">
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-on-primary font-bold text-lg flex-shrink-0">
+                U
+            </div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold">UniDrive</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fleet Management</p>
+</div>
+</div>
+<ul class="flex flex-col gap-1 w-full">
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-md text-label-md">Vehicles</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Bookings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT bg-surface-container-high text-primary font-bold hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined icon-fill">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">local_gas_station</span>
+<span class="font-label-md text-label-md">Fuel Logs</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Wrapper -->
+<div class="flex-1 ml-[260px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-[72px] left-[260px] bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-gutter z-10">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold hidden lg:block">Vehicle Management</h2>
+<div class="relative focus-within:ring-2 focus-within:ring-primary-container rounded-DEFAULT">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface border-none rounded-DEFAULT text-body-md font-body-md w-64 focus:ring-0 text-on-surface placeholder:text-outline-variant" placeholder="Search maintenance records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-all p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden ml-2 border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a person looking directly at the camera. The lighting is soft and even, highlighting their facial features clearly. The background is slightly blurred to keep the focus entirely on the subject. The overall aesthetic is clean, corporate, and trustworthy, suitable for a professional profile image." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJHxCejqIT3g2V3ItfEbEYeX0Waxzkdwl58HFLHjeMriaFTq0-JkSgZKoHnXffzYesBhiXBRquUqFTqLajel3ye0Uqam5aGaNSGUu7iLXJMNprPr-yGz68eQiB3Sd9w4KOCIn-Yn5bIJkZpnqPPEEp5DIcRPT4zT86b_rh02JGfJF4p2jUdQYXPCpRmF3qF5Q65k_z2swDqgjWfsxNo4Zidm_V3zmEe7-CNkVEktlR5VwBMKS4pGnzKLh7n_jrDA6cuMVczlU3yfc"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 mt-[72px] p-container_padding pb-12 overflow-y-auto">
+<div class="flex justify-between items-center mb-8">
+<h1 class="font-headline-xl text-headline-xl text-on-background">Maintenance Hub</h1>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-DEFAULT font-label-md text-label-md flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+                    Log Maintenance
+                </button>
+</div>
+<!-- Urgent Attention Row -->
+<section class="mb-10">
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+                    Needs Immediate Attention
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Urgent Card 1 -->
+<div class="bg-surface-container-lowest border border-tertiary-fixed-dim rounded-lg shadow-sm p-5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-container px-2 py-0.5 rounded-full mb-2 inline-block">Overdue</span>
+<h4 class="font-headline-lg text-headline-lg text-on-surface">Bus 04 - Campus Shuttle</h4>
+</div>
+<span class="material-symbols-outlined text-tertiary">airport_shuttle</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Transmission fluid replacement overdue by 500 miles. High risk of mechanical stress.</p>
+<div class="flex justify-between items-center border-t border-outline-variant pt-3">
+<div class="font-body-sm text-body-sm text-outline">Last serviced: Oct 12</div>
+<button class="text-tertiary font-label-md text-label-md hover:underline">Schedule Now</button>
+</div>
+</div>
+<!-- Urgent Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm p-5 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-surface-tint"></div>
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface px-2 py-0.5 rounded-full mb-2 inline-block">Due This Week</span>
+<h4 class="font-headline-lg text-headline-lg text-on-surface">Van 12 - Maintenance</h4>
+</div>
+<span class="material-symbols-outlined text-secondary">airport_shuttle</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Standard 10,000 mile checkup. Oil change, tire rotation, and brake pad inspection required.</p>
+<div class="flex justify-between items-center border-t border-outline-variant pt-3">
+<div class="font-body-sm text-body-sm text-outline">Due by: Nov 20</div>
+<button class="text-primary font-label-md text-label-md hover:underline">View Details</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Data Table -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Recent &amp; Upcoming Maintenance</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-low flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+                        </button>
+<button class="px-3 py-1.5 border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-low flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">download</span> Export
+                        </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="font-label-md text-label-md text-on-surface-variant py-3 px-4">Vehicle</th>
+<th class="font-label-md text-label-md text-on-surface-variant py-3 px-4">Task</th>
+<th class="font-label-md text-label-md text-on-surface-variant py-3 px-4">Date</th>
+<th class="font-label-md text-label-md text-on-surface-variant py-3 px-4">Cost</th>
+<th class="font-label-md text-label-md text-on-surface-variant py-3 px-4">Status</th>
+<th class="py-3 px-4"></th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="border-b border-outline-variant hover:bg-surface-bright transition-colors">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm">directions_car</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface">Sedan 02 - Admin</div>
+<div class="font-body-sm text-body-sm text-outline">License: UNV-102</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">Oil Change &amp; Filter</td>
+<td class="py-3 px-4">Nov 15, 2023</td>
+<td class="py-3 px-4">$85.00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Completed
+                                    </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant bg-[#F8FAFC] hover:bg-surface-bright transition-colors">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm">airport_shuttle</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface">Van 08 - Athletics</div>
+<div class="font-body-sm text-body-sm text-outline">License: UNV-208</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">Brake Pad Replacement</td>
+<td class="py-3 px-4">Nov 10, 2023</td>
+<td class="py-3 px-4">$320.00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Completed
+                                    </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-outline-variant hover:bg-surface-bright transition-colors">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm">directions_car</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface">Sedan 05 - Security</div>
+<div class="font-body-sm text-body-sm text-outline">License: UNV-105</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">Tire Rotation &amp; Alignment</td>
+<td class="py-3 px-4 text-on-primary-container font-medium">Nov 22, 2023</td>
+<td class="py-3 px-4 text-outline">Est. $120.00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm border border-primary-fixed-dim">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Scheduled
+                                    </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-[#F8FAFC] hover:bg-surface-bright transition-colors">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">airport_shuttle</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface">Bus 04 - Campus Shuttle</div>
+<div class="font-body-sm text-body-sm text-tertiary">License: UNV-304</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-medium">Transmission Service</td>
+<td class="py-3 px-4 text-tertiary font-medium">Overdue (Oct 12)</td>
+<td class="py-3 px-4 text-outline">Est. $450.00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm border border-tertiary-fixed-dim">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Pending
+                                    </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</body></html>

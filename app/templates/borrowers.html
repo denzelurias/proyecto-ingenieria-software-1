@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% set title = "Prestatarios | GeoFleet" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Prestatarios</h1>
+    <p>Personas autorizadas para solicitar vehiculos institucionales.</p>
+  </div>
+</section>
+
+<section class="form-panel">
+  <h2>Registrar prestatario</h2>
+  <form method="post" action="/prestatarios" class="grid-form">
+    <label>Numero de empleado <input name="num_empleado" type="number" min="1" required></label>
+    <label>Nombre completo <input name="nombre_completo" required></label>
+    <label>Telefono <input name="telefono" required></label>
+    <button class="button primary" type="submit">Guardar prestatario</button>
+  </form>
+</section>
+
+<section class="panel">
+  <header class="panel-head"><h2>Directorio</h2></header>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>No. empleado</th>
+          <th>Nombre</th>
+          <th>Telefono</th>
+          <th>Activo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for borrower in borrowers %}
+        <tr>
+          <td>{{ borrower.num_empleado }}</td>
+          <td>{{ borrower.nombre_completo }}</td>
+          <td>{{ borrower.telefono }}</td>
+          <td>{{ "Si" if borrower.activo else "No" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">No hay prestatarios registrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

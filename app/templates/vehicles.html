@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% set title = "Vehiculos | GeoFleet" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Inventario de vehiculos</h1>
+    <p>Alta, consulta y baja logica de unidades del departamento.</p>
+  </div>
+</section>
+
+{% if error %}
+<section class="notice danger">
+  <strong>No se pudo realizar la accion.</strong>
+  <p>{{ error }}</p>
+</section>
+{% endif %}
+
+<section class="form-panel">
+  <h2>Registrar vehiculo</h2>
+  <form method="post" action="/vehiculos" class="grid-form">
+    <label>Placa <input name="placa" required autocomplete="off"></label>
+    <label>Marca <input name="marca" required></label>
+    <label>Modelo <input name="modelo" required></label>
+    <label>Anio <input name="anio" type="number" min="1980" max="2100" required></label>
+    <label>Kilometraje <input name="kilometraje" type="number" min="0" value="0" required></label>
+    <button class="button primary" type="submit">Guardar vehiculo</button>
+  </form>
+</section>
+
+<section class="panel">
+  <header class="panel-head">
+    <h2>Unidades activas</h2>
+  </header>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Placa</th>
+          <th>Unidad</th>
+          <th>Kilometraje</th>
+          <th>Estado</th>
+          <th>Accion</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for vehicle in active_vehicles %}
+        <tr>
+          <td><strong>{{ vehicle.placa }}</strong></td>
+          <td>{{ vehicle.marca }} {{ vehicle.modelo }} {{ vehicle.anio }}</td>
+          <td>{{ "{:,}".format(vehicle.kilometraje) }} km</td>
+          <td><span class="status {{ vehicle.estado_disponibilidad }}">{{ vehicle.estado_disponibilidad }}</span></td>
+          <td>
+            <button
+              class="button ghost danger-action"
+              type="button"
+              data-open-deactivate
+              data-vehicle-id="{{ vehicle.id_vehiculo }}"
+              data-vehicle-label="{{ vehicle.placa }} - {{ vehicle.marca }} {{ vehicle.modelo }}"
+            >
+              Dar de baja
+            </button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="empty">No hay vehiculos activos registrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel collapsible-panel">
+  <button class="collapse-bar" type="button" data-toggle-target="#inactiveVehicles">
+    <span>Unidades dadas de baja</span>
+    <strong>{{ inactive_vehicles|length }}</strong>
+  </button>
+  <div id="inactiveVehicles" class="collapsible-content" hidden>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Placa</th>
+            <th>Unidad</th>
+            <th>Fecha de baja</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for vehicle in inactive_vehicles %}
+          <tr class="muted-row">
+            <td><strong>{{ vehicle.placa }}</strong></td>
+            <td>{{ vehicle.marca }} {{ vehicle.modelo }} {{ vehicle.anio }}</td>
+            <td>{{ vehicle.fecha_baja or "Sin fecha" }}</td>
+            <td>{{ vehicle.motivo_baja or "Sin motivo capturado" }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="empty">No hay unidades dadas de baja.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="modal-backdrop" data-deactivate-modal hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="deactivateTitle">
+    <header class="modal-head">
+      <h2 id="deactivateTitle">Confirmar baja de vehiculo</h2>
+      <button class="icon-button" type="button" data-close-modal aria-label="Cerrar">x</button>
+    </header>
+    <form method="post" action="" data-deactivate-form>
+      <p>Estas por dar de baja esta unidad:</p>
+      <p class="modal-target" data-deactivate-label></p>
+      <label>Razon de la baja
+        <textarea name="motivo" rows="4" required placeholder="Ej. Unidad fuera de servicio, venta, perdida total..."></textarea>
+      </label>
+      <div class="modal-actions">
+        <button class="button ghost" type="button" data-close-modal>Cancelar</button>
+        <button class="button danger" type="submit">Confirmar baja</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

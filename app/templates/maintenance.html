@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% set title = "Mantenimiento | GeoFleet" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Mantenimiento</h1>
+    <p>Bitacora preventiva y correctiva con alertas por fecha o kilometraje.</p>
+  </div>
+</section>
+
+{% if selected_inspection %}
+<section class="notice danger">
+  <strong>Daño crítico seleccionado.</strong>
+  <p>Al registrar y completar este mantenimiento se resolverá la alerta de la inspección del vehículo {{ selected_inspection.prestamo.vehiculo.placa }}.</p>
+</section>
+{% endif %}
+
+<section class="form-panel">
+  <h2>Registrar mantenimiento</h2>
+  <form method="post" action="/mantenimiento" class="grid-form">
+    {% if selected_inspection %}
+    <input type="hidden" name="id_inspeccion_origen" value="{{ selected_inspection.id_inspeccion }}">
+    <input type="hidden" name="id_vehiculo" value="{{ selected_inspection.prestamo.vehiculo.id_vehiculo }}">
+    <label>Vehiculo
+      <input value="{{ selected_inspection.prestamo.vehiculo.placa }} - {{ selected_inspection.prestamo.vehiculo.marca }} {{ selected_inspection.prestamo.vehiculo.modelo }}" readonly>
+    </label>
+    {% else %}
+    <label>Vehiculo
+      <select name="id_vehiculo" required>
+        {% for vehicle in vehicles %}
+        <option value="{{ vehicle.id_vehiculo }}">{{ vehicle.placa }} - {{ vehicle.marca }} {{ vehicle.modelo }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    <label>Tipo
+      <select name="tipo">
+        <option value="aceite">Aceite</option>
+        <option value="llantas">Llantas</option>
+        <option value="seguro">Seguro</option>
+        <option value="correctivo" {% if selected_inspection %}selected{% endif %}>Correctivo</option>
+        <option value="otro">Otro</option>
+      </select>
+    </label>
+    <label>Prioridad
+      <select name="prioridad">
+        <option value="media">Media</option>
+        <option value="alta">Alta</option>
+        <option value="baja">Baja</option>
+      </select>
+    </label>
+    <label>Fecha programada <input name="fecha_programada" type="date"></label>
+    <label>Kilometraje programado <input name="kilometraje_programado" type="number" min="0"></label>
+    <label>Costo estimado <input name="costo" type="number" min="0" step="0.01"></label>
+    <label class="span-2">Descripcion
+      <textarea name="descripcion" rows="3" required>{% if selected_inspection %}Atender daño crítico reportado en inspección: {{ selected_inspection.observacion_dano or "sin observación capturada" }}{% endif %}</textarea>
+    </label>
+    <button class="button primary" type="submit">Guardar mantenimiento</button>
+  </form>
+</section>
+
+<section class="panel">
+  <header class="panel-head"><h2>Registros</h2></header>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Vehiculo</th>
+          <th>Tipo</th>
+          <th>Programacion</th>
+          <th>Costo</th>
+          <th>Estado</th>
+          <th>Origen</th>
+          <th>Accion</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for maintenance in maintenances %}
+        <tr>
+          <td><strong>{{ maintenance.vehiculo.placa }}</strong><br><span class="muted">{{ maintenance.vehiculo.marca }} {{ maintenance.vehiculo.modelo }}</span></td>
+          <td>{{ maintenance.tipo }}<br><span class="muted">{{ maintenance.descripcion }}</span></td>
+          <td>
+            {% if maintenance.fecha_programada %}{{ maintenance.fecha_programada }}{% else %}<span class="muted">Sin fecha</span>{% endif %}
+            {% if maintenance.kilometraje_programado %}<br><span class="muted">{{ maintenance.kilometraje_programado }} km</span>{% endif %}
+          </td>
+          <td>{% if maintenance.costo %}${{ maintenance.costo }}{% else %}<span class="muted">No capturado</span>{% endif %}</td>
+          <td><span class="status {{ maintenance.estado }}">{{ maintenance.estado }}</span></td>
+          <td>
+            {% if maintenance.inspeccion_origen %}
+            <a href="/prestamos/{{ maintenance.inspeccion_origen.prestamo.id_prestamo }}">Inspeccion #{{ maintenance.inspeccion_origen.id_inspeccion }}</a>
+            {% else %}
+            <span class="muted">Preventivo/general</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if maintenance.estado != "completado" %}
+            <form method="post" action="/mantenimiento/{{ maintenance.id_mantenimiento }}/completar" class="inline-form">
+              <input name="kilometraje_realizado" type="number" min="0" placeholder="Km">
+              <button class="button ghost" type="submit">Completar</button>
+            </form>
+            {% else %}
+            <span class="muted">Completado {{ maintenance.fecha_realizada }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty">No hay mantenimientos registrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

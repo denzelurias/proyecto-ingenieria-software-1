@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subir evidencia | GeoFleet</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
+  </head>
+  <body class="upload-page">
+    <main class="upload-card">
+      <div class="brand login-brand">
+        <span class="brand-mark">G</span>
+        <span>
+          <strong>GeoFleet</strong>
+          <small>Evidencia temporal</small>
+        </span>
+      </div>
+      {% if upload_session and upload_session.prestamo %}
+      <h1>{{ upload_session.prestamo.vehiculo.placa }}</h1>
+      <p>{{ upload_session.tipo_evidencia|capitalize }} de vehiculo. Este enlace solo sirve para este registro.</p>
+      {% endif %}
+      {% if success %}
+      <div class="notice success">Evidencia enviada correctamente. Puedes subir otra foto si hace falta.</div>
+      {% endif %}
+      {% if error %}
+      <div class="notice danger">{{ error }}</div>
+      {% endif %}
+      <form method="post" enctype="multipart/form-data" class="stack">
+        <label>Kilometraje
+          <input name="kilometraje" type="number" min="0" inputmode="numeric">
+        </label>
+        <label>Nivel de combustible (%)
+          <input name="nivel_combustible" type="number" min="0" max="100" inputmode="numeric">
+        </label>
+        <label>Estado de llantas
+          <select name="estado_llantas">
+            <option value="ok">OK</option>
+            <option value="desgaste">Desgaste</option>
+            <option value="baja_presion">Baja presion</option>
+            <option value="danada">Danada</option>
+            <option value="sin_evaluar">Sin evaluar</option>
+          </select>
+        </label>
+        <label>Observacion
+          <textarea name="observacion" rows="3" placeholder="Describe dano, detalle o zona de la foto"></textarea>
+        </label>
+        <label class="checkbox">
+          <input name="dano_critico" type="checkbox" value="true">
+          Marcar como dano critico
+        </label>
+        <label>Foto
+          <input name="foto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" required>
+        </label>
+        <button class="button primary full" type="submit">Enviar evidencia</button>
+      </form>
+      <p class="small muted">Formatos permitidos: JPG, PNG o WebP. Tamano maximo: 8 MB.</p>
+    </main>
+  </body>
+</html>
+

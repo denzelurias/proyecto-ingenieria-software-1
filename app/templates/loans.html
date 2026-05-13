@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% set title = "Prestamos | GeoFleet" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Prestamos</h1>
+    <p>Bitacora de prestamos, entregas y evidencias fotograficas.</p>
+  </div>
+  <a class="button primary" href="/registro">Nuevo prestamo</a>
+</section>
+
+{% if upload_link %}
+<section class="notice success">
+  <strong>Link temporal creado.</strong>
+  <div class="copy-row">
+    <input readonly value="{{ upload_link }}" id="uploadLink">
+    <button class="button ghost" type="button" data-copy="#uploadLink">Copiar</button>
+  </div>
+  <p class="small">Comparte este link o abrelo en el celular que tomara las fotos. Caduca automaticamente.</p>
+</section>
+{% endif %}
+
+<section class="panel">
+  <header class="panel-head"><h2>Bitacora de prestamos</h2></header>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Vehiculo</th>
+          <th>Prestatario</th>
+          <th>Fechas</th>
+          <th>Estado</th>
+          <th>Evidencia</th>
+          <th>Cierre</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for loan in loans %}
+        <tr class="clickable-row" data-href="/prestamos/{{ loan.id_prestamo }}">
+          <td><strong>{{ loan.vehiculo.placa }}</strong><br><span class="muted">{{ loan.vehiculo.marca }} {{ loan.vehiculo.modelo }}</span></td>
+          <td>{{ loan.prestatario.nombre_completo }}<br><span class="muted">{{ loan.destino or "Sin destino" }}</span></td>
+          <td>{{ loan.fecha_salida }} -> {{ loan.fecha_regreso_esperada }}{% if loan.fecha_devolucion_real %}<br><span class="muted">Devuelto: {{ loan.fecha_devolucion_real }}</span>{% endif %}</td>
+          <td><span class="status {{ loan.estado }}">{{ loan.estado }}</span></td>
+          <td>
+            <form method="post" action="/prestamos/{{ loan.id_prestamo }}/sesiones-carga" class="inline-form">
+              <select name="tipo_evidencia">
+                <option value="salida">Salida</option>
+                <option value="entrega">Entrega</option>
+              </select>
+              <button class="button ghost" type="submit">Crear link</button>
+            </form>
+          </td>
+          <td>
+            {% if loan.estado == "activo" %}
+            <form method="post" action="/prestamos/{{ loan.id_prestamo }}/cerrar" class="inline-form">
+              <input name="kilometraje" type="number" min="0" placeholder="Km final">
+              <button class="button ghost" type="submit">Cerrar</button>
+            </form>
+            {% else %}
+            <span class="muted">Cerrado</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="empty">No hay prestamos registrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
