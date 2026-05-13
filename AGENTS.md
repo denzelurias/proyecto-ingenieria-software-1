@@ -42,7 +42,7 @@ El sistema esta pensado para uso de muy bajo volumen: normalmente una secretaria
 
 ## Diseno
 - Mantener una interfaz sobria, institucional y densa.
-- Usar la paleta de `docs/design/academic_core/DESIGN.md`: azul institucional, blanco, grises claros y crimson solo para alertas.
+- Usar la paleta del logo de GeoFleet: verde `#1f553e`/`#3f765b`, oscuro `#14252b`, naranja `#bd6331`/`#d47a3d`, dorado `#caa45a`/`#d6b66b` y tierra `#b2a07c`/`#cab891`.
 - No agregar landing pages. La primera pantalla despues del login debe ser operativa.
 - La pantalla movil de evidencia debe ser minima y usable junto al vehiculo.
 

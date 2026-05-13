@@ -60,9 +60,6 @@ def bootstrap_database(db: Session) -> None:
         )
         db.commit()
 
-    if settings.legacy_db_path.exists() and db.scalar(select(func.count(Vehiculo.id_vehiculo))) == 0:
-        import_legacy_database(db, settings.legacy_db_path)
-
 
 def import_legacy_database(db: Session, legacy_path: Path) -> None:
     connection = sqlite3.connect(legacy_path)

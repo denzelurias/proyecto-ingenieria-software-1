@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">GeoFleet</title>
+  <desc id="desc">Logo circular con montanas, camino, marcador de ubicacion y vehiculo.</desc>
+  <defs>
+    <linearGradient id="green" x1="88" y1="98" x2="424" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3f765b"/>
+      <stop offset="1" stop-color="#1f553e"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="130" y1="80" x2="402" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#263b42"/>
+      <stop offset="1" stop-color="#14252b"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="232" y1="70" x2="290" y2="178" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d47a3d"/>
+      <stop offset="1" stop-color="#bd6331"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="64" y1="292" x2="462" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#caa45a"/>
+      <stop offset="1" stop-color="#d6b66b"/>
+    </linearGradient>
+    <linearGradient id="earth" x1="78" y1="348" x2="434" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b2a07c"/>
+      <stop offset="1" stop-color="#cab891"/>
+    </linearGradient>
+    <clipPath id="circleClip">
+      <circle cx="256" cy="256" r="221"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="256" cy="256" r="242" fill="#fff"/>
+  <path d="M50 228A216 216 0 0 1 462 228" fill="none" stroke="url(#dark)" stroke-width="20" stroke-linecap="butt"/>
+
+  <g clip-path="url(#circleClip)">
+    <path d="M43 246 185 143l52 48c-42 30-93 58-158 77H43Z" fill="url(#green)"/>
+    <path d="M134 248c72-14 129-58 194-112 7-6 16-6 23 0l161 139v45H143c-20 0-28-17-9-72Z" fill="url(#green)"/>
+
+    <path d="M55 288c48-15 104-14 166 18 83 43 143 39 236 26l-13 52c-94-20-152 43-275 1-53-18-84-44-124-35Z" fill="url(#gold)"/>
+    <path d="M61 361c55-12 101 9 157 34 80 36 146 44 237 13l-42 58c-68 12-113 1-176-29-55-25-103-45-159-22Z" fill="url(#earth)"/>
+    <path d="M108 435c51-14 93 10 142 33 46 22 93 32 155 11-41 28-92 44-149 44-61 0-118-20-164-54Z" fill="url(#green)"/>
+  </g>
+
+  <path d="M256 70c-36 0-65 28-65 64 0 38 50 101 59 113 3 4 9 4 12 0 9-12 59-75 59-113 0-36-29-64-65-64Zm0 25a29 29 0 1 1 0 58 29 29 0 0 1 0-58Z" fill="url(#orange)"/>
+
+  <g fill="url(#dark)" stroke="#fff" stroke-width="11" stroke-linejoin="round">
+    <path d="M242 260h92c9 0 17 4 23 11l33 37 52 7c16 2 28 16 28 32v21c0 13-10 23-23 23H232c-13 0-23-10-23-23v-39c0-37 14-69 33-69Z"/>
+    <path d="M249 279h37v29h-47l6-23c1-4 2-6 4-6Z" fill="#fff" stroke="none"/>
+    <path d="M306 279h46l31 34h-77Z" fill="#fff" stroke="none"/>
+  </g>
+  <g fill="url(#dark)" stroke="#fff" stroke-width="9">
+    <circle cx="256" cy="391" r="33"/>
+    <circle cx="403" cy="391" r="33"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="256" cy="391" r="13"/>
+    <circle cx="403" cy="391" r="13"/>
+  </g>
+  <g fill="#857b61" opacity="0.75">
+    <ellipse cx="116" cy="354" rx="14" ry="9"/>
+    <ellipse cx="149" cy="367" rx="10" ry="7"/>
+    <ellipse cx="184" cy="356" rx="11" ry="8"/>
+    <ellipse cx="228" cy="404" rx="12" ry="8"/>
+    <ellipse cx="267" cy="421" rx="13" ry="9"/>
+    <ellipse cx="314" cy="439" rx="16" ry="9"/>
+    <ellipse cx="363" cy="412" rx="12" ry="8"/>
+    <ellipse cx="423" cy="387" rx="14" ry="9"/>
+  </g>
+</svg>
